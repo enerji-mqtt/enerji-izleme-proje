@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>MQTT Komut Gönderme Raporu</title>
+<style>
+    body {
+        font-family: Georgia, 'Times New Roman', serif;
+        background: #ffffff;
+        color: #1a1a1a;
+        margin: 0;
+        padding: 50px 60px;
+        max-width: 850px;
+    }
+    h1 {
+        font-size: 22px;
+        border-bottom: 2px solid #1a1a1a;
+        padding-bottom: 10px;
+        margin-bottom: 4px;
+    }
+    .tarih { font-size: 13px; color: #555; margin-bottom: 30px; }
+    h2 {
+        font-size: 15px;
+        margin-top: 34px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 6px;
+    }
+    p { font-size: 14px; line-height: 1.7; margin: 6px 0; }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+    th, td {
+        border: 1px solid #999;
+        padding: 8px 12px;
+        text-align: left;
+    }
+    th { background: #f0f0f0; font-weight: bold; }
+    .akis {
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        border-left: 3px solid #1a1a1a;
+        padding-left: 14px;
+        margin: 10px 0;
+    }
+    .akis div { margin: 4px 0; }
+    .sonuc-kutu {
+        border: 1px solid #1a1a1a;
+        padding: 14px 18px;
+        margin-top: 10px;
+        font-size: 13px;
+    }
+    .not { font-size: 12px; color: #555; margin-top: 40px; border-top: 1px solid #ccc; padding-top: 12px; }
+</style>
+</head>
+<body>
+
+    <h1>MQTT Üzerinden Komut Gönderme — İnceleme Raporu</h1>
+    <div class="tarih">Oluşturulma: 07.06.2026</div>
+
+    <h2>1. Genel Değerlendirme</h2>
+    <p>MQTT protokolü, yalnızca sensör verisi toplamak için değil; publish/subscribe
+    mekanizmasının çift yönlü çalışması sayesinde uzaktan cihaz kontrolü için de
+    kullanılabilmektedir. Belirli topic adreslerine gönderilen mesajlar, ilgili
+    kontrol sistemleri tarafından komut olarak yorumlanabilmektedir.</p>
+
+    <h2>2. Test Edilen Komut Akışı</h2>
+    <p>Bu test kapsamında seçilen cihaz: <b>Motor</b> &nbsp;|&nbsp;
+    Gönderilen komut: <b>BASLAT</b> &nbsp;|&nbsp; Hedef topic: <b>kontrol/motor</b></p>
+
+    <div class="akis">
+        <div>[17:56:45] İstemci → Broker &nbsp; PUBLISH &nbsp; topic="kontrol/motor" &nbsp; payload="BASLAT"</div>
+        <div>[17:56:45] Broker → İstemci &nbsp; PUBACK &nbsp; (mesaj onaylandı)</div>
+        <div>[17:56:45] Broker → Cihaz &nbsp;&nbsp;&nbsp; DELIVER &nbsp; topic="kontrol/motor"</div>
+        <div>[17:56:45] Cihaz &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; KOMUT UYGULANDI: "BASLAT"</div>
+    </div>
+
+    <div class="sonuc-kutu">
+        <b>Sonuç:</b> "BASLAT" komutu "kontrol/motor" topic'i üzerinden başarıyla iletildi
+        ve motor cihazı tarafından uygulandı.
+    </div>
+
+    <h2>3. Erişim Kontrol Listesi (ACL)</h2>
+    <p>Kontrol amaçlı topic'lere yetkisiz erişimin engellenmesi amacıyla önerilen
+    erişim yapısı aşağıdaki gibidir:</p>
+    <table>
+        <thead><tr><th>Topic</th><th>Yetkili Kullanıcı Grubu</th><th>İzin</th></tr></thead>
+        <tbody><tr><td>kontrol/pompa</td><td>operator, admin</td><td>publish, subscribe</td></tr><tr><td>kontrol/vana</td><td>operator, admin</td><td>publish, subscribe</td></tr><tr><td>kontrol/motor</td><td>admin</td><td>publish, subscribe</td></tr><tr><td>enerji/analizor/veri</td><td>tum_kullanicilar</td><td>subscribe</td></tr></tbody>
+    </table>
+
+    <h2>4. Güvenlik Değerlendirmesi</h2>
+    <p>Kontrol topic'lerine (kontrol/pompa, kontrol/vana, kontrol/motor) yalnızca
+    yetkilendirilmiş kullanıcıların publish yapabilmesi gerekmektedir. Bu amaçla
+    broker tarafında ACL tanımlanması, kullanıcı bazlı kimlik doğrulama ve TLS
+    şifreleme birlikte kullanılmalıdır. Aksi halde yetkisiz bir istemcinin kontrol
+    komutu göndermesi sistem güvenliğini tehlikeye atabilir.</p>
+
+    <div class="not">
+        Not: Bu rapordaki komut gönderimi ve broker yanıtları, gerçek bir broker
+        bağlantısı olmadan test amaçlı simüle edilmiştir. Gerçek ortamda
+        client.publish() fonksiyonu kullanılır.
+    </div>
+
+</body>
+</html>

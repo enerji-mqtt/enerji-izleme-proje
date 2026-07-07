@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Docker Log ve Konteyner İnceleme Raporu</title>
+<style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 40px; }
+    .container { max-width: 950px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin-bottom: 4px; }
+    .alt-baslik { color: #94a3b8; margin-bottom: 30px; }
+    h2 { color: #f1f5f9; font-size: 16px; margin: 36px 0 12px 0; border-left: 4px solid #38bdf8; padding-left: 10px; }
+    .panel { background: #1e293b; border-radius: 12px; padding: 18px 20px; }
+
+    .log-line { font-family: 'Consolas', monospace; font-size: 13px; padding: 5px 0; border-bottom: 1px solid #273449; display: flex; gap: 14px; align-items: center; }
+    .log-line:last-child { border-bottom: none; }
+    .log-zaman { color: #64748b; min-width: 150px; }
+    .log-seviye { border: 1px solid; border-radius: 4px; padding: 1px 6px; font-size: 11px; min-width: 46px; text-align: center; }
+    .log-mesaj { color: #e2e8f0; }
+
+    .dosya-line { font-family: 'Consolas', monospace; font-size: 13px; padding: 4px 0; display: flex; gap: 16px; }
+    .dosya-izin { color: #64748b; min-width: 100px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 14px; text-align: left; font-size: 13px; }
+    th { color: #94a3b8; text-transform: uppercase; font-size: 11px; border-bottom: 1px solid #334155; }
+    td { border-bottom: 1px solid #273449; color: #facc15; }
+    td:first-child { color: #e2e8f0; }
+
+    .kaynak-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+    .kaynak-kart { background: #1e293b; border-radius: 12px; padding: 18px 22px; flex: 1; min-width: 220px; }
+    .kaynak-isim { color: #38bdf8; font-weight: bold; margin-bottom: 10px; }
+    .kaynak-satir { font-size: 13px; color: #cbd5e1; margin: 4px 0; }
+    .cpu-cubuk-arka { background: #0f172a; border-radius: 6px; height: 10px; margin: 6px 0; overflow: hidden; }
+    .cpu-cubuk { background: linear-gradient(90deg, #38bdf8, #4ade80); height: 100%; }
+
+    .durum { color: #4ade80; font-size: 13px; margin-top: 10px; }
+    footer { color: #64748b; font-size: 12px; margin-top: 34px; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🐳 Docker Log ve Konteyner İnceleme Raporu</h1>
+    <div class="alt-baslik">mqtt-listener &amp; mysql-container &nbsp;|&nbsp; Oluşturulma: 07.07.2026 17:51:38</div>
+
+    <h2>docker logs mqtt-listener</h2>
+    <div class="panel">
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:50:50</span>
+            <span class="log-seviye" style="color:#38bdf8; border-color:#38bdf8;">INFO</span>
+            <span class="log-mesaj">MQTT istemcisi başlatıldı</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:50:54</span>
+            <span class="log-seviye" style="color:#38bdf8; border-color:#38bdf8;">INFO</span>
+            <span class="log-mesaj">Broker'a bağlanılıyor: hivemq-cloud:8883 (TLS)</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:50:58</span>
+            <span class="log-seviye" style="color:#4ade80; border-color:#4ade80;">OK</span>
+            <span class="log-mesaj">Bağlantı başarılı (CONNACK: 0)</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:02</span>
+            <span class="log-seviye" style="color:#38bdf8; border-color:#38bdf8;">INFO</span>
+            <span class="log-mesaj">Abone olunan topic: enerji/analizor/veri</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:06</span>
+            <span class="log-seviye" style="color:#facc15; border-color:#facc15;">DATA</span>
+            <span class="log-mesaj">Mesaj alındı - TLPOW: 5.8 kW</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:10</span>
+            <span class="log-seviye" style="color:#facc15; border-color:#facc15;">DATA</span>
+            <span class="log-mesaj">Mesaj alındı - TLPOW: 6.1 kW</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:14</span>
+            <span class="log-seviye" style="color:#94a3b8; border-color:#94a3b8;">DB</span>
+            <span class="log-mesaj">Kayıt veritabanına yazıldı (mysql-container)</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:18</span>
+            <span class="log-seviye" style="color:#facc15; border-color:#facc15;">DATA</span>
+            <span class="log-mesaj">Mesaj alındı - TLPOW: 5.4 kW</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:22</span>
+            <span class="log-seviye" style="color:#94a3b8; border-color:#94a3b8;">DB</span>
+            <span class="log-mesaj">Kayıt veritabanına yazıldı (mysql-container)</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:26</span>
+            <span class="log-seviye" style="color:#f87171; border-color:#f87171;">WARN</span>
+            <span class="log-mesaj">Kısa süreli gecikme tespit edildi (120ms)</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:30</span>
+            <span class="log-seviye" style="color:#facc15; border-color:#facc15;">DATA</span>
+            <span class="log-mesaj">Mesaj alındı - TLPOW: 6.7 kW</span>
+        </div>
+        <div class="log-line">
+            <span class="log-zaman">2026-07-07 17:51:34</span>
+            <span class="log-seviye" style="color:#94a3b8; border-color:#94a3b8;">DB</span>
+            <span class="log-mesaj">Kayıt veritabanına yazıldı (mysql-container)</span>
+        </div></div>
+
+    <h2>docker exec mqtt-listener ls -la /app</h2>
+    <div class="panel">
+        
+        <div class="dosya-line">
+            <span class="dosya-izin">drwxr-xr-x</span>
+            <span style="color:#38bdf8;">app/</span>
+        </div>
+        <div class="dosya-line">
+            <span class="dosya-izin">-rw-r--r--</span>
+            <span style="color:#e2e8f0;">mqtt_energy_listener.py</span>
+        </div>
+        <div class="dosya-line">
+            <span class="dosya-izin">-rw-r--r--</span>
+            <span style="color:#e2e8f0;">requirements.txt</span>
+        </div>
+        <div class="dosya-line">
+            <span class="dosya-izin">-rw-r--r--</span>
+            <span style="color:#e2e8f0;">Dockerfile</span>
+        </div>
+        <div class="dosya-line">
+            <span class="dosya-izin">drwxr-xr-x</span>
+            <span style="color:#38bdf8;">config/</span>
+        </div>
+        <div class="dosya-line">
+            <span class="dosya-izin">-rw-r--r--</span>
+            <span style="color:#e2e8f0;">config/tls_settings.json</span>
+        </div>
+        <div class="dosya-line">
+            <span class="dosya-izin">drwxr-xr-x</span>
+            <span style="color:#38bdf8;">__pycache__/</span>
+        </div>
+        <div class="durum">✔ Uygulama dosyaları doğru şekilde kopyalanmış.</div>
+    </div>
+
+    <h2>docker exec mqtt-listener pip list</h2>
+    <div class="panel">
+        <table>
+            <thead><tr><th>Paket</th><th>Sürüm</th></tr></thead>
+            <tbody><tr><td>paho-mqtt</td><td>2.1.0</td></tr><tr><td>mysql-connector-python</td><td>9.1.0</td></tr><tr><td>prettytable</td><td>3.11.0</td></tr><tr><td>python-dotenv</td><td>1.0.1</td></tr><tr><td>certifi</td><td>2024.8.30</td></tr></tbody>
+        </table>
+        <div class="durum">✔ Gerekli tüm bağımlılıklar eksiksiz kurulu.</div>
+    </div>
+
+    <h2>docker stats --no-stream</h2>
+    <div class="kaynak-grid">
+        
+        <div class="kaynak-kart">
+            <div class="kaynak-isim">mqtt-listener</div>
+            <div class="kaynak-satir">CPU: 3.7%</div>
+            <div class="cpu-cubuk-arka"><div class="cpu-cubuk" style="width:21%;"></div></div>
+            <div class="kaynak-satir">RAM: 56 MiB</div>
+        </div>
+        <div class="kaynak-kart">
+            <div class="kaynak-isim">mysql-container</div>
+            <div class="kaynak-satir">CPU: 17.5%</div>
+            <div class="cpu-cubuk-arka"><div class="cpu-cubuk" style="width:100%;"></div></div>
+            <div class="kaynak-satir">RAM: 212 MiB</div>
+        </div>
+    </div>
+
+    <footer>docker_log_inceleme_html.py &nbsp;|&nbsp; Enerji İzleme Sistemi &nbsp;|&nbsp; Simüle veri (demo)</footer>
+</div>
+</body>
+</html>

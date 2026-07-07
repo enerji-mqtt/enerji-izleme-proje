@@ -1,0 +1,18 @@
+2026-07-15 18:17:53 | INFO     | enerji_izleme | ============================================================
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Enerji İzleme Sistemi başlatılıyor...
+2026-07-15 18:17:53 | INFO     | enerji_izleme | ============================================================
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Broker'a bağlanma girişimi başlatıldı (hivemq-cloud:8883)
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Broker bağlantısı başarıyla kuruldu (CONNACK: 0)
+2026-07-15 18:17:53 | DEBUG    | enerji_izleme | Mesaj başarıyla ayrıştırıldı: {'TLPOW': 5.8, 'VLTA': 228.2}
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Kayıt veritabanına başarıyla yazıldı: TLPOW=5.8
+2026-07-15 18:17:53 | DEBUG    | enerji_izleme | Mesaj başarıyla ayrıştırıldı: {'TLPOW': 6.1, 'VLTA': 229.5}
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Kayıt veritabanına başarıyla yazıldı: TLPOW=6.1
+2026-07-15 18:17:53 | ERROR    | enerji_izleme | JSON ayrıştırma hatası: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) | Ham veri: {TLPOW: 5.4, HATALI_JSON
+2026-07-15 18:17:53 | WARNING  | enerji_izleme | Veritabanı yazma atlandı: Yazılacak veri boş (None)
+2026-07-15 18:17:53 | DEBUG    | enerji_izleme | Mesaj başarıyla ayrıştırıldı: {'TLPOW': 6.7, 'VLTA': 227.9}
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Kayıt veritabanına başarıyla yazıldı: TLPOW=6.7
+2026-07-15 18:17:53 | WARNING  | enerji_izleme | Broker bağlantısı beklenmedik şekilde kesildi
+2026-07-15 18:17:53 | INFO     | enerji_izleme | Yeniden bağlanma denemesi 1/3 ...
+2026-07-15 18:17:54 | INFO     | enerji_izleme | Yeniden bağlanma denemesi 2/3 ...
+2026-07-15 18:17:54 | INFO     | enerji_izleme | Yeniden bağlanma başarılı (deneme 2)
+2026-07-15 18:17:54 | INFO     | enerji_izleme | Test akışı tamamlandı. Detaylı kayıtlar için sistem.log dosyasına bakınız.

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Enerji İstatistik Raporu</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 40px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin-bottom: 4px; }
+    .alt-baslik { color: #94a3b8; margin-bottom: 30px; }
+    .kartlar { display: flex; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+    .kart {
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 20px 28px;
+        flex: 1;
+        min-width: 140px;
+        border-left: 4px solid #38bdf8;
+    }
+    .kart .etiket { color: #94a3b8; font-size: 13px; text-transform: uppercase; }
+    .kart .deger { font-size: 28px; font-weight: bold; color: #f1f5f9; margin-top: 6px; }
+    .kart.min { border-left-color: #f87171; }
+    .kart.max { border-left-color: #4ade80; }
+    .grafik-kutu {
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 30px 20px 10px 20px;
+    }
+    .grafik {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 260px;
+        border-bottom: 2px solid #334155;
+        padding-bottom: 8px;
+        overflow-x: auto;
+    }
+    .bar-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        min-width: 32px;
+        flex: 1;
+    }
+    .bar {
+        width: 60%;
+        background: linear-gradient(180deg, #38bdf8, #0284c7);
+        border-radius: 6px 6px 0 0;
+        transition: height 0.3s ease;
+    }
+    .bar-value { font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
+    .bar-label { font-size: 11px; color: #94a3b8; margin-top: 8px; }
+    footer { color: #64748b; font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 Enerji İstatistik Raporu</h1>
+    <div class="alt-baslik">Günlük Rapor &nbsp;|&nbsp; Parametre: Akım (A) &nbsp;|&nbsp; Oluşturulma: 07.07.2026 17:41:13</div>
+
+    <div class="kartlar">
+        <div class="kart">
+            <div class="etiket">Ortalama</div>
+            <div class="deger">13.98</div>
+        </div>
+        <div class="kart min">
+            <div class="etiket">Minimum</div>
+            <div class="deger">10.64</div>
+        </div>
+        <div class="kart max">
+            <div class="etiket">Maksimum</div>
+            <div class="deger">20.19</div>
+        </div>
+        <div class="kart">
+            <div class="etiket">Kayıt Sayısı</div>
+            <div class="deger">7</div>
+        </div>
+    </div>
+
+    <div class="grafik-kutu">
+        <div class="grafik">
+            
+        <div class="bar-wrapper">
+            <div class="bar-value">10.64</div>
+            <div class="bar" style="height:15%;"></div>
+            <div class="bar-label">01.07</div>
+        </div>
+        <div class="bar-wrapper">
+            <div class="bar-value">20.19</div>
+            <div class="bar" style="height:100%;"></div>
+            <div class="bar-label">02.07</div>
+        </div>
+        <div class="bar-wrapper">
+            <div class="bar-value">13.34</div>
+            <div class="bar" style="height:39%;"></div>
+            <div class="bar-label">03.07</div>
+        </div>
+        <div class="bar-wrapper">
+            <div class="bar-value">13.36</div>
+            <div class="bar" style="height:39%;"></div>
+            <div class="bar-label">04.07</div>
+        </div>
+        <div class="bar-wrapper">
+            <div class="bar-value">17.52</div>
+            <div class="bar" style="height:76%;"></div>
+            <div class="bar-label">05.07</div>
+        </div>
+        <div class="bar-wrapper">
+            <div class="bar-value">11.42</div>
+            <div class="bar" style="height:22%;"></div>
+            <div class="bar-label">06.07</div>
+        </div>
+        <div class="bar-wrapper">
+            <div class="bar-value">11.39</div>
+            <div class="bar" style="height:22%;"></div>
+            <div class="bar-label">07.07</div>
+        </div>
+        </div>
+    </div>
+
+    <footer>istatistik_secim.py &nbsp;|&nbsp; Enerji İzleme Sistemi &nbsp;|&nbsp; Simüle veri (demo)</footer>
+</div>
+</body>
+</html>

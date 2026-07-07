@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Enerji Parametreleri - Teknik Değerlendirme</title>
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; }
+    .ust-bant { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 28px 60px; }
+    .ust-bant h1 { margin: 0 0 4px 0; font-size: 21px; color: #0f172a; }
+    .ust-bant .alt { font-size: 13px; color: #64748b; }
+
+    .layout { display: flex; max-width: 1000px; margin: 0 auto; padding: 32px 60px; gap: 36px; }
+    .icindekiler { width: 190px; flex-shrink: 0; position: sticky; top: 24px; align-self: flex-start; }
+    .icindekiler .baslik { font-size: 11px; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .icindekiler a { display: block; font-size: 13px; color: #334155; text-decoration: none; padding: 6px 0; border-left: 2px solid #e2e8f0; padding-left: 12px; margin-bottom: 2px; }
+    .icindekiler a:hover { border-left-color: #2563eb; color: #2563eb; }
+
+    .icerik { flex: 1; min-width: 0; }
+    section { margin-bottom: 40px; scroll-margin-top: 20px; }
+    section h2 { font-size: 15px; color: #0f172a; margin: 0 0 14px 0; }
+    .kutu { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px 24px; }
+    .kutu p { font-size: 13.5px; line-height: 1.8; color: #475569; margin: 0 0 12px 0; }
+    .kutu p:last-child { margin-bottom: 0; }
+
+    .param-satir { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+    .param-satir:last-child { border-bottom: none; }
+    .param-sol { display: flex; align-items: flex-start; gap: 14px; }
+    .param-etiket { font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 6px; min-width: 42px; text-align: center; }
+    .param-ad { font-size: 13.5px; font-weight: 600; color: #0f172a; margin-bottom: 3px; }
+    .param-aciklama { font-size: 12.5px; color: #64748b; line-height: 1.6; max-width: 560px; }
+    .param-birim { font-size: 12px; color: #94a3b8; white-space: nowrap; margin-left: 20px; }
+
+    .legend { display: flex; gap: 20px; margin-top: 14px; font-size: 12px; color: #64748b; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .nokta { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .akim-satiri { display: flex; align-items: center; gap: 12px; font-family: 'Consolas', monospace; font-size: 13px; padding: 8px 0; color: #334155; }
+    .akim-etiket { width: 90px; font-weight: bold; color: #0f172a; }
+    .akim-ok { color: #cbd5e1; }
+
+    footer { text-align: center; font-size: 11px; color: #94a3b8; padding: 24px 0 40px 0; }
+</style>
+</head>
+<body>
+
+<div class="ust-bant">
+    <h1>⚡ Enerji Parametrelerinin Teknik Değerlendirmesi</h1>
+    <div class="alt">EAI · EAE · ERI · ERE &nbsp;·&nbsp; Oluşturulma: 07.07.2026</div>
+</div>
+
+<div class="layout">
+    <div class="icindekiler">
+        <div class="baslik">İçindekiler</div>
+        <a href="#tanimlar">Parametre Tanımları</a>
+        <a href="#akim">Enerji Akış Şeması</a>
+        <a href="#aktif">Aktif Enerji</a>
+        <a href="#reaktif">Reaktif Enerji</a>
+        <a href="#degerlendirme">Genel Değerlendirme</a>
+    </div>
+
+    <div class="icerik">
+        <section id="tanimlar">
+            <h2>Parametre Tanımları</h2>
+            <div class="kutu">
+                
+        <div class="param-satir">
+            <div class="param-sol">
+                <span class="param-etiket" style="color:#2563eb; background:#dbeafe;">EAI</span>
+                <div class="param-metin">
+                    <div class="param-ad">Aktif Enerji İthalat (Import)</div>
+                    <div class="param-aciklama">Şebekeden veya üst sistemden çekilen (tüketilen) aktif enerji miktarını temsil eder. Tesisin dışarıdan aldığı gerçek enerjiyi ifade eder.</div>
+                </div>
+            </div>
+            <div class="param-birim">kWh</div>
+        </div>
+        <div class="param-satir">
+            <div class="param-sol">
+                <span class="param-etiket" style="color:#2563eb; background:#dbeafe;">EAE</span>
+                <div class="param-metin">
+                    <div class="param-ad">Aktif Enerji İhracat (Export)</div>
+                    <div class="param-aciklama">Tesisten şebekeye geri verilen (üretilen fazla) aktif enerji miktarını temsil eder. Özellikle güneş/rüzgar gibi üretim sistemi bulunan tesislerde önemlidir.</div>
+                </div>
+            </div>
+            <div class="param-birim">kWh</div>
+        </div>
+        <div class="param-satir">
+            <div class="param-sol">
+                <span class="param-etiket" style="color:#b45309; background:#fef3c7;">ERI</span>
+                <div class="param-metin">
+                    <div class="param-ad">Reaktif Enerji İthalat (Import)</div>
+                    <div class="param-aciklama">Şebekeden çekilen endüktif reaktif enerjiyi temsil eder. İş üretmez ancak manyetik alan oluşturan yükler (motor, trafo vb.) tarafından tüketilir.</div>
+                </div>
+            </div>
+            <div class="param-birim">kVArh</div>
+        </div>
+        <div class="param-satir">
+            <div class="param-sol">
+                <span class="param-etiket" style="color:#b45309; background:#fef3c7;">ERE</span>
+                <div class="param-metin">
+                    <div class="param-ad">Reaktif Enerji İhracat (Export)</div>
+                    <div class="param-aciklama">Tesisten şebekeye geri verilen kapasitif reaktif enerjiyi temsil eder. Genellikle kompanzasyon sistemlerinin fazla üretimi durumunda ortaya çıkar.</div>
+                </div>
+            </div>
+            <div class="param-birim">kVArh</div>
+        </div>
+            </div>
+            <div class="legend">
+                <span><span class="nokta" style="background:#2563eb;"></span> Aktif enerji</span>
+                <span><span class="nokta" style="background:#b45309;"></span> Reaktif enerji</span>
+            </div>
+        </section>
+
+        <section id="akim">
+            <h2>Şebeke – Tesis Enerji Akış Şeması</h2>
+            <div class="kutu">
+                <div class="akim-satiri"><span class="akim-etiket">ŞEBEKE</span><span class="akim-ok">──EAI (ithalat)──▶</span></div>
+                <div class="akim-satiri"><span class="akim-etiket"></span><span class="akim-ok">◀──EAE (ihracat)──</span></div>
+                <div class="akim-satiri"><span class="akim-etiket"></span><span class="akim-ok">──ERI (ithalat)──▶</span></div>
+                <div class="akim-satiri"><span class="akim-etiket"></span><span class="akim-ok">◀──ERE (ihracat)──</span></div>
+                <div class="akim-satiri"><span class="akim-etiket">TESİS</span><span class="akim-ok">(Enerji İzleme Sistemi)</span></div>
+            </div>
+        </section>
+
+        <section id="aktif">
+            <h2>Aktif Enerji (EAI / EAE) Değerlendirmesi</h2>
+            <div class="kutu">
+                <p>Aktif enerji, gerçek anlamda iş üreten ve ısı, ışık, mekanik hareket gibi
+                kullanılabilir enerjiye dönüşen kısımdır. <b>EAI</b> tesisin şebekeden çektiği,
+                <b>EAE</b> ise (varsa üretim sistemi sayesinde) şebekeye geri verdiği aktif
+                enerjiyi ifade eder. Üretim tesisi bulunan sistemlerde EAE değerinin takibi,
+                enerji alışverişinin doğru faturalandırılması açısından kritik önem taşır.</p>
+            </div>
+        </section>
+
+        <section id="reaktif">
+            <h2>Reaktif Enerji (ERI / ERE) ve Kompanzasyon</h2>
+            <div class="kutu">
+                <p>Reaktif enerji doğrudan iş üretmez; ancak motor, trafo, balast gibi endüktif
+                yüklerin çalışabilmesi için gerekli manyetik alanı oluşturur. Reaktif enerjinin
+                kontrolsüz artması, şebeke üzerinde ek yük oluşturarak enerji kalitesini düşürür
+                ve işletmeler için ek maliyet (reaktif ceza bedeli) doğurabilir.</p>
+                <p>Kompanzasyon sistemleri (genellikle kondansatör bankaları), reaktif gücü
+                dengeleyerek şebekeden çekilen reaktif enerjiyi (ERI) belirli sınırlar içinde
+                tutmayı amaçlar. Bu nedenle enerji izleme sistemlerinde ERI/ERE değerlerinin
+                aktif enerji kadar düzenli takip edilmesi gerekmektedir.</p>
+            </div>
+        </section>
+
+        <section id="degerlendirme">
+            <h2>Genel Değerlendirme</h2>
+            <div class="kutu">
+                <p>Veritabanında sütun adı olarak görünen EAI, EAE, ERI, ERE alanları; aslında
+                işletmenin şebeke ile olan enerji alışverişini ve enerji kalitesini doğrudan
+                yansıtan teknik göstergelerdir. Raporlama çalışmalarında bu parametrelerin
+                birlikte değerlendirilmesi, enerji yönetimi kararlarının daha sağlıklı
+                alınmasını sağlar.</p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<footer>enerji_parametreleri.py &nbsp;·&nbsp; Enerji İzleme Sistemi &nbsp;·&nbsp; Teknik değerlendirme raporu</footer>
+
+</body>
+</html>
